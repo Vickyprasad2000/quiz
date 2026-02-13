@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Quiz App</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-box">
+            <h1>Welcome</h1>
+            <h2 id="welcomeUser"></h2>
+            
+            <div class="quiz-info">
+                <h3>Quiz Information</h3>
+                <ul>
+                    <li>Total Questions: <strong>25</strong></li>
+                    <li>4 Options per question</li>
+                    <li>Instant results</li>
+                    <li>No time limit</li>
+                </ul>
+            </div>
+            
+            <button class="start-btn" onclick="startQuiz()">
+                Start Quiz
+            </button>
+            
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const fullName = localStorage.getItem('fullName');
+        
+        if (!token) {
+            window.location.href = '/';
+        } else {
+            document.getElementById('welcomeUser').textContent = fullName;
+        }
+        
+        function startQuiz() {
+            window.location.href = '/quiz';
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>

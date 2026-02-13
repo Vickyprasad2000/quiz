@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="result-box">
+            <h1>Quiz Result</h1>
+            
+            <div class="result-card">
+                <div class="result-item">
+                    <span>Total Questions:</span>
+                    <strong id="totalQ">0</strong>
+                </div>
+                
+                <div class="result-item success">
+                    <span>✅Correct Answers:</span>
+                    <strong id="correctQ">0</strong>
+                </div>
+                
+                <div class="result-item error">
+                    <span>❌Wrong Answers:</span>
+                    <strong id="wrongQ">0</strong>
+                </div>
+                
+                <div class="result-item percentage">
+                    <span>Percentage:</span>
+                    <strong id="percentageScore">0%</strong>
+                </div>
+                
+                <div class="result-message" id="resultMessage"></div>
+            </div>
+            
+            <div class="result-actions">
+                <button onclick="retakeQuiz()">Retake Quiz</button>
+                <button onclick="goHome()">Home</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const result = JSON.parse(localStorage.getItem('quizResult'));
+        
+        if (result) {
+            document.getElementById('totalQ').textContent = result.total;
+            document.getElementById('correctQ').textContent = result.correct;
+            document.getElementById('wrongQ').textContent = result.wrong;
+            document.getElementById('percentageScore').textContent = result.percentage + '%';
+            
+            const messageDiv = document.getElementById('resultMessage');
+            if (result.percentage >= 80) {
+                messageDiv.innerHTML = 'Excellent! Outstanding!';
+                messageDiv.className = 'result-message success';
+            } else if (result.percentage >= 60) {
+                messageDiv.innerHTML = 'Good job!';
+                messageDiv.className = 'result-message good';
+            } else if (result.percentage >= 40) {
+                messageDiv.innerHTML = 'Keep trying!';
+                messageDiv.className = 'result-message average';
+            } else {
+                messageDiv.innerHTML = 'Practice more!';
+                messageDiv.className = 'result-message needs-improvement';
+            }
+        }
+        
+        function retakeQuiz() {
+            localStorage.removeItem('quizResult');
+            window.location.href = '/quiz';
+        }
+        
+        function goHome() {
+            window.location.href = '/welcome';
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>
